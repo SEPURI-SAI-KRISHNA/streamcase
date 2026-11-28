@@ -11,6 +11,12 @@ All notable changes will be documented in this file. The format is based on
 - **Breaking:** the source checkout requires Python 3.11 or newer. Python 3.10
   reached end of life on 2026-10-01. The core suite now runs on Python 3.11
   through 3.15. The published 0.2.0a1 package still supports Python 3.10.
+- **Breaking:** the Spark runner and pytest fixture now apply default capture
+  limits: 10,000 captured output rows per run, 8 MiB of encoded input per
+  batch, and 64 MiB per run. A run that passed on 0.2.0a1 can now fail with
+  `ScenarioLimitError`. Pass `None` for `max_output_rows`,
+  `max_input_bytes_per_batch`, or `max_input_bytes_per_run` to turn that
+  limit off. See [ADR 0005](docs/design/0005-bounded-capture-policy.md).
 
 ### Added
 
