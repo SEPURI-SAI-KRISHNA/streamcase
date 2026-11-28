@@ -10,12 +10,7 @@ def _record_cleanup_failure(primary: BaseException, resource: str, error: BaseEx
     failures = primary.__dict__.get("_streamcase_cleanup_failures", ())
     primary.__dict__["_streamcase_cleanup_failures"] = (*failures, (resource, error))
 
-    note = f"Streamcase cleanup failed for {resource}: {type(error).__name__}: {error}"
-    add_note = getattr(primary, "add_note", None)
-    if callable(add_note):
-        add_note(note)
-    else:
-        primary.args = (*primary.args, note)
+    primary.add_note(f"Streamcase cleanup failed for {resource}: {type(error).__name__}: {error}")
 
 
 @contextmanager

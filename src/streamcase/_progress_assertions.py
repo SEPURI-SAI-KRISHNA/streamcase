@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from streamcase._diagnostics import _bounded_progress_identifier, _format_progress_failure
 from streamcase.progress import CapturedProgress
@@ -128,7 +128,7 @@ def assert_watermark(
             raise TypeError(f"expected must be a datetime or None; got {type(expected).__name__}.")
         if expected.tzinfo is None or expected.utcoffset() is None:
             raise ValueError("expected watermark must be timezone-aware.")
-        expected = expected.astimezone(timezone.utc)
+        expected = expected.astimezone(UTC)
 
     progress = _select_progress(result, action_index, trigger_index)
     if progress.watermark != expected:

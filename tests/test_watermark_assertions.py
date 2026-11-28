@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 from typing import cast
 
 import pytest
@@ -13,7 +13,7 @@ def _result(*progress: CapturedProgress) -> ScenarioResult:
 
 
 def test_watermark_compares_aware_datetimes_as_instants() -> None:
-    observed = datetime(2026, 10, 13, 12, 30, tzinfo=timezone.utc)
+    observed = datetime(2026, 10, 13, 12, 30, tzinfo=UTC)
     expected = datetime(2026, 10, 13, 18, tzinfo=timezone(timedelta(hours=5, minutes=30)))
     result = _result(
         CapturedProgress(0, 0, 4, "run-1", watermark=None),
@@ -25,7 +25,7 @@ def test_watermark_compares_aware_datetimes_as_instants() -> None:
 
 
 def test_expected_none_does_not_match_observed_epoch_watermark() -> None:
-    epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)
+    epoch = datetime(1970, 1, 1, tzinfo=UTC)
     result = _result(CapturedProgress(2, 0, 7, "run-1", watermark=epoch))
 
     with pytest.raises(AssertionError) as error_info:
@@ -39,7 +39,7 @@ def test_expected_none_does_not_match_observed_epoch_watermark() -> None:
 
 def test_expected_watermark_does_not_match_missing_observation() -> None:
     result = _result(CapturedProgress(2, 0, 7, "run-1"))
-    expected = datetime(2026, 10, 13, tzinfo=timezone.utc)
+    expected = datetime(2026, 10, 13, tzinfo=UTC)
 
     with pytest.raises(AssertionError) as error_info:
         assert_watermark(result, expected, action_index=2, trigger_index=0)
@@ -48,8 +48,8 @@ def test_expected_watermark_does_not_match_missing_observation() -> None:
 
 
 def test_different_observed_and_expected_watermarks_fail() -> None:
-    actual = datetime(2026, 10, 13, 12, tzinfo=timezone.utc)
-    expected = datetime(2026, 10, 13, 13, tzinfo=timezone.utc)
+    actual = datetime(2026, 10, 13, 12, tzinfo=UTC)
+    expected = datetime(2026, 10, 13, 13, tzinfo=UTC)
     result = _result(CapturedProgress(0, 0, 4, "run-1", watermark=actual))
 
     with pytest.raises(AssertionError) as error_info:

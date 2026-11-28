@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -39,7 +39,7 @@ def test_spark_progress_metrics_are_copied_into_immutable_models() -> None:
     assert captured.action_index == 2
     assert captured.trigger_index == 0
     assert captured.num_input_rows == 0
-    assert captured.watermark == datetime(2026, 10, 13, 12, 30, tzinfo=timezone.utc)
+    assert captured.watermark == datetime(2026, 10, 13, 12, 30, tzinfo=UTC)
     assert captured.state_operators is not None
     assert len(captured.state_operators) == 2
     assert captured.state_operators[0].operator_name == "stateStoreSave"
@@ -53,7 +53,7 @@ def test_spark_progress_metrics_are_copied_into_immutable_models() -> None:
     event_time["watermark"] = "2000-01-01T00:00:00Z"
     first_operator["numRowsTotal"] = 999
     operators.clear()
-    assert captured.watermark == datetime(2026, 10, 13, 12, 30, tzinfo=timezone.utc)
+    assert captured.watermark == datetime(2026, 10, 13, 12, 30, tzinfo=UTC)
     assert len(captured.state_operators) == 2
     assert captured.state_operators[0].num_rows_total == 0
 
@@ -79,7 +79,7 @@ def test_missing_fields_and_unrecognized_aliases_remain_missing(
 
 def test_offset_watermark_is_normalized_to_utc() -> None:
     captured = _capture({"eventTime": {"watermark": "2026-10-13T18:00:00+05:30"}})
-    assert captured.watermark == datetime(2026, 10, 13, 12, 30, tzinfo=timezone.utc)
+    assert captured.watermark == datetime(2026, 10, 13, 12, 30, tzinfo=UTC)
 
 
 @pytest.mark.parametrize(

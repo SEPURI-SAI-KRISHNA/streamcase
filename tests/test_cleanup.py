@@ -57,22 +57,8 @@ def test_two_cleanup_failures_remain_attached_to_the_primary_exception() -> None
         ("streaming query", query_error),
         ("run directory", directory_error),
     )
-    details = " ".join((*getattr(primary, "__notes__", ()), str(primary)))
-    assert "query stop failed" in details
-    assert "directory cleanup failed" in details
-
-
-def test_python_310_fallback_keeps_cleanup_context_in_primary_message() -> None:
-    primary = AssertionError("work failed")
-    primary.__dict__["add_note"] = None
-    cleanup_error = OSError("cleanup failed")
-
-    def cleanup() -> None:
-        raise cleanup_error
-
-    with pytest.raises(AssertionError), _cleanup_on_exit("run directory", cleanup):
-        raise primary
-
-    assert "work failed" in str(primary)
-    assert "cleanup failed" in str(primary)
-    assert primary.__dict__["_streamcase_cleanup_failures"] == (("run directory", cleanup_error),)
+    assert str(primary) == "work failed"
+    assert primary.__notes__ == [
+        "Streamcase cleanup failed for streaming query: OSError: query stop failed",
+        "Streamcase cleanup failed for run directory: OSError: directory cleanup failed",
+    ]

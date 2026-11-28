@@ -194,9 +194,8 @@ root only when the caller supplied a base directory. Neither layer stops the
 caller-owned Spark session or touches unrelated queries.
 
 If work and cleanup both fail, the original exception remains primary. Cleanup
-failures are attached to it and included in the traceback on supported Python
-versions; a Python 3.10 fallback includes their context in the original error
-message. A cleanup failure after otherwise successful work is surfaced.
+failures are attached to it as exception notes, so they appear in the
+traceback. A cleanup failure after otherwise successful work is surfaced.
 Restart failures identify the zero-based action index and whether stopping,
 rebuilding, or starting failed. The runner always attempts to stop its current
 query and remove its generated directory while preserving the primary failure.

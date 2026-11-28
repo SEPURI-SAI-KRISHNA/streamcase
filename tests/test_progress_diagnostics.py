@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import traceback
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -33,7 +33,7 @@ def test_progress_assertions_share_ordered_diagnostic_shape(
         7,
         "run-1",
         num_input_rows=1,
-        watermark=datetime(2026, 10, 13, tzinfo=timezone.utc),
+        watermark=datetime(2026, 10, 13, tzinfo=UTC),
         state_operators=[CapturedStateOperator("stateStoreSave", num_rows_total=1)],
     )
     result = ScenarioResult([], progress=[progress])
