@@ -84,8 +84,8 @@ jobs:
           .tmp/smoke-spark-wheel/bin/python -m pip install "${artifacts[0]}[pytest,${{ matrix.extra }}]"
           .tmp/smoke-spark-wheel/bin/python -m pip check
           export PYSPARK_PYTHON="$PWD/.tmp/smoke-spark-wheel/bin/python"
-          .tmp/smoke-spark-wheel/bin/python -I scripts/smoke_installed.py spark
-          PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .tmp/smoke-spark-wheel/bin/python -I -m pytest -q -p streamcase.pytest_plugin scripts/smoke_installed.py
+          .tmp/smoke-spark-wheel/bin/python -I scripts/smoke_installed.py spark --artifact wheel
+          STREAMCASE_SMOKE_ARTIFACT=wheel PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .tmp/smoke-spark-wheel/bin/python -I -m pytest -q -p streamcase.pytest_plugin scripts/smoke_installed.py
 
       - name: Smoke-test clean sdist install (Spark and pytest)
         run: |
@@ -95,8 +95,8 @@ jobs:
           .tmp/smoke-spark-sdist/bin/python -m pip install "${artifacts[0]}[pytest,${{ matrix.extra }}]"
           .tmp/smoke-spark-sdist/bin/python -m pip check
           export PYSPARK_PYTHON="$PWD/.tmp/smoke-spark-sdist/bin/python"
-          .tmp/smoke-spark-sdist/bin/python -I scripts/smoke_installed.py spark
-          PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .tmp/smoke-spark-sdist/bin/python -I -m pytest -q -p streamcase.pytest_plugin scripts/smoke_installed.py
+          .tmp/smoke-spark-sdist/bin/python -I scripts/smoke_installed.py spark --artifact sdist
+          STREAMCASE_SMOKE_ARTIFACT=sdist PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .tmp/smoke-spark-sdist/bin/python -I -m pytest -q -p streamcase.pytest_plugin scripts/smoke_installed.py
 
       - name: Report runtime versions
         run: |

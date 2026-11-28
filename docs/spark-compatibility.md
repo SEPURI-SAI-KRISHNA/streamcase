@@ -36,8 +36,12 @@ distributions, installs `pytest` with exactly one matching Spark extra in clean
 environments, and runs both a local two-batch example and an explicitly loaded
 pytest-fixture smoke test. It also runs the complete Spark integration suite,
 including the version check, from the installed wheel.
-The ordinary quality job smoke-tests both distributions without PySpark; unit
-and Python compatibility jobs exclude tests marked `spark`.
+The ordinary quality job builds both distributions once and smoke-tests them
+without PySpark. Each Python 3.11 to 3.15 job downloads those same two files,
+smoke-tests each one in a clean environment, and runs the core suite against
+the installed wheel. Unit and Python compatibility jobs exclude tests marked
+`spark`. A failed smoke check names the artifact, the mode, the Python version,
+the Spark line when there is one, and the failed scenario.
 
 ### Source-checkout expected-failure evidence
 
