@@ -54,7 +54,7 @@ jobs:
           test "${#artifacts[@]}" -eq 1 && test -f "${artifacts[0]}"
           python -m venv .tmp/smoke-wheel
           .tmp/smoke-wheel/bin/python -m pip install "${artifacts[0]}"
-          .tmp/smoke-wheel/bin/python -I scripts/smoke_installed.py core
+          .tmp/smoke-wheel/bin/python -I scripts/smoke_installed.py core --artifact wheel
 
       - name: Smoke-test clean sdist install (core)
         run: |
@@ -62,7 +62,7 @@ jobs:
           test "${#artifacts[@]}" -eq 1 && test -f "${artifacts[0]}"
           python -m venv .tmp/smoke-sdist
           .tmp/smoke-sdist/bin/python -m pip install "${artifacts[0]}"
-          .tmp/smoke-sdist/bin/python -I scripts/smoke_installed.py core
+          .tmp/smoke-sdist/bin/python -I scripts/smoke_installed.py core --artifact sdist
 
       - name: Upload distributions
         uses: actions/upload-artifact@v4
@@ -73,6 +73,7 @@ jobs:
 
   python-compatibility:
     name: Python ${{ matrix.python-version }}
+    needs: quality
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -88,11 +89,37 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
 
-      - name: Install package and tests
-        run: python -m pip install -e ".[test]"
+      - name: Download distributions built by the quality job
+        uses: actions/download-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/
 
-      - name: Run tests
-        run: pytest -m "not spark"
+      - name: Smoke-test clean wheel install (core)
+        run: |
+          artifacts=(dist/*.whl)
+          test "${#artifacts[@]}" -eq 1 && test -f "${artifacts[0]}"
+          python -m venv .tmp/smoke-wheel
+          .tmp/smoke-wheel/bin/python -m pip install "${artifacts[0]}"
+          .tmp/smoke-wheel/bin/python -I scripts/smoke_installed.py core --artifact wheel
+
+      - name: Smoke-test clean sdist install (core)
+        run: |
+          artifacts=(dist/*.tar.gz)
+          test "${#artifacts[@]}" -eq 1 && test -f "${artifacts[0]}"
+          python -m venv .tmp/smoke-sdist
+          .tmp/smoke-sdist/bin/python -m pip install "${artifacts[0]}"
+          .tmp/smoke-sdist/bin/python -I scripts/smoke_installed.py core --artifact sdist
+
+      - name: Run core tests against the installed wheel
+        run: |
+          artifacts=(dist/*.whl)
+          test "${#artifacts[@]}" -eq 1 && test -f "${artifacts[0]}"
+          python -m venv .tmp/test-wheel
+          .tmp/test-wheel/bin/python -m pip install "${artifacts[0]}[test]"
+          .tmp/test-wheel/bin/python -m pip check
+          .tmp/test-wheel/bin/python -c "import pathlib, streamcase; path = pathlib.Path(streamcase.__file__).resolve(); assert 'site-packages' in path.parts, path; print(f'Testing installed Streamcase {streamcase.__version__} from {path}')"
+          .tmp/test-wheel/bin/python -m pytest -m "not spark"
 
   dependency-review:
     name: Dependency review

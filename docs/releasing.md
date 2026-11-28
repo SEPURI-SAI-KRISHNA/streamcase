@@ -43,8 +43,10 @@ and PR review policy; it is not proof of an individual review by itself.
 The GitHub release is a tag and release-notes page, **not** a wheel or sdist
 download location. It must not promise attached distribution assets. The release
 workflow builds one wheel and one sdist from the verified tag, validates them
-with Twine, records their SHA-256 hashes in `SHA256SUMS`, and transfers all three
-files in a temporary `python-distributions` **Actions artifact**. The protected
+with Twine, installs each one in its own clean core-only environment and runs
+the core smoke check, records their SHA-256 hashes in `SHA256SUMS`, and
+transfers all three files in a temporary `python-distributions` **Actions
+artifact**. The protected
 `pypi` job downloads that artifact and rejects missing, extra, or changed files
 before moving `SHA256SUMS` out of `dist/`. Only the verified wheel and sdist are
 then published to PyPI through OpenID Connect. No workstation upload or rebuild
