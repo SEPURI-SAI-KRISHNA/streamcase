@@ -144,3 +144,60 @@ the no-go in user-facing documentation: 0.3.0a1 will not add a `timeout` or
 execution boundary and demonstrate bounded termination with non-cooperative
 workloads on both supported Spark lines without taking ownership of the
 caller's session. No release tag or publication is implied by Phase 7 work.
+
+## Phase 8: expected failure scenarios
+
+The current source checkout implements the
+[expected streaming-failure contract](docs/design/0007-expected-streaming-failure.md).
+A terminal `ExpectFailure` batch declares which action should make the owned
+Spark query fail, with a `message_contains` or `condition` selector. When the
+query fails at that action and the selector matches, the runner returns the
+fully completed partial captures and an immutable `FailureObservation`. The
+observation text is bounded to 1,024 characters and is not redacted. A missing
+failure, a failure at another action, a runner-generated error, a limit error,
+or a cleanup error still fails the run. `assert_failure` checks the observed
+action, the query-termination kind, and an optional top-level condition or
+message marker.
+
+Spark 3.5 and 4.2 CI run the contract tests and the
+[expected-failure pytest guide](docs/expected-failures.md) from an installed
+wheel. Issues #172-#178 tracked this phase. These APIs are not in the
+published 0.2.0a1 distribution.
+
+## Bounded and failure-aware alpha: 0.3.0a1 (proposed)
+
+`0.3.0a1` is planned but not released. The
+`0.3.0a1 - Bounded and failure-aware testing` milestone tracks it. Issue #179
+freezes its scope, #180 extends the distribution and Spark smoke gates, #181
+prepares the version and notes, #182 publishes through Trusted Publishing,
+and #183 records publication.
+
+Planned scope:
+
+- Phase 7 bounded capture: an inclusive 10,000-row output default, 8 MiB per
+  batch and 64 MiB per run of encoded input, typed `ScenarioLimitError`
+  failures, and `None` to turn off a single limit.
+- Phase 8 expected-failure scenarios: `ExpectFailure`, `expect_failure`,
+  `FailureObservation`, `ExpectedFailureNotObservedError`, and
+  `assert_failure`, with a runnable pytest guide.
+- Python 3.11 or newer for the core package, tested on Python 3.11 through
+  3.15 (#198).
+
+Breaking changes from 0.2.0a1:
+
+- The default capture limits can make a run that passed on 0.2.0a1 fail with
+  `ScenarioLimitError`. Pass `None` for a limit to restore unbounded behavior.
+- Python 3.10 is no longer supported. It reached end of life on 2026-10-01.
+
+Tested Spark combinations do not change: local mode on Python 3.11 and Java
+17, with PySpark 3.5.9 or a later 3.5 patch, or PySpark 4.2.x.
+
+Out of scope for this release:
+
+- A runner or pytest `timeout` or `deadline` argument
+  ([ADR 0006](docs/design/0006-spark-deadline-feasibility.md)).
+- PySpark 4.3, tracked in #199, and any other Spark minor line.
+- Other Python or Java combinations for the Spark runner, and remote clusters.
+- Kafka, Delta Lake, PyFlink, production monitoring, and checkpoint mutation.
+
+This is still an experimental alpha, not a stable API commitment.
