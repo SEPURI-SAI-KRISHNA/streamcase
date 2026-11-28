@@ -52,7 +52,7 @@ part of applying these repository metadata and feature settings.
 The active `main` ruleset requires pull requests, linear history, current
 required checks, and resolved review conversations. It blocks branch deletion
 and non-fast-forward updates, with no bypass actors. Required checks include
-package quality, the Python 3.10-3.13 matrix, dependency review, CodeQL, and
+package quality, the Python 3.11-3.15 matrix, dependency review, CodeQL, and
 `DCO sign-off`. GitHub web-commit sign-off is enabled. A DCO trailer certifies
 contribution rights; it is not a cryptographic signature or independent review.
 

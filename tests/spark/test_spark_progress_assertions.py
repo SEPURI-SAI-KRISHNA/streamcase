@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -80,7 +80,7 @@ def test_stateless_progress_counts_and_absent_metrics(spark: SparkSession, tmp_p
     with pytest.raises(AssertionError) as watermark_error:
         assert_watermark(
             result,
-            datetime(2026, 10, 13, tzinfo=timezone.utc),
+            datetime(2026, 10, 13, tzinfo=UTC),
             action_index=0,
             trigger_index=0,
         )
@@ -154,7 +154,7 @@ def test_fixed_event_time_exposes_watermark_and_state_metrics(
     assert reported, "Spark did not report a watermark for the fixed-event-time query."
     action_index, watermark = reported[0]
     assert watermark is not None
-    assert watermark.tzinfo == timezone.utc
+    assert watermark.tzinfo == UTC
     assert_watermark(result, watermark, action_index=action_index, trigger_index=0)
 
     with pytest.raises(AssertionError) as watermark_error:

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import FrozenInstanceError
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
@@ -80,9 +80,9 @@ def test_progress_normalizes_aware_watermark_and_keeps_zero() -> None:
     observed = datetime(2026, 10, 13, 12, 30, tzinfo=local_zone)
     progress = CapturedProgress(2, 1, 9, "run-2", num_input_rows=0, watermark=observed)
 
-    assert progress.watermark == datetime(2026, 10, 13, 7, 0, tzinfo=timezone.utc)
+    assert progress.watermark == datetime(2026, 10, 13, 7, 0, tzinfo=UTC)
     assert progress.watermark is not None
-    assert progress.watermark.tzinfo is timezone.utc
+    assert progress.watermark.tzinfo is UTC
     assert progress.num_input_rows == 0
     assert progress == CapturedProgress(
         2, 1, 9, "run-2", num_input_rows=0, watermark=progress.watermark

@@ -6,6 +6,12 @@ All notable changes will be documented in this file. The format is based on
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the source checkout requires Python 3.11 or newer. Python 3.10
+  reached end of life on 2026-10-01. The core suite now runs on Python 3.11
+  through 3.15. The published 0.2.0a1 package still supports Python 3.10.
+
 ### Added
 
 - Source-checkout guardrails for a future prerelease: default 10,000 captured

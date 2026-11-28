@@ -16,6 +16,12 @@ Python 3.10, 3.12, or 3.13 passing the core suite does not establish Spark
 runner compatibility on those versions. An extra may install on them, but the
 runner support claim covers only the complete combinations tested in CI.
 
+The current source checkout requires Python 3.11 or newer and runs the core
+suite on Python 3.11, 3.12, 3.13, 3.14, and 3.15. Python 3.10 reached end of
+life on 2026-10-01, so a future prerelease will not install on it. The
+published 0.2.0a1 package still declares Python 3.10 or newer. The Spark
+runner combinations are unchanged: both lines are tested on Python 3.11 only.
+
 The current source checkout adds bounded output-row and input-byte capture
 for a future prerelease. It does **not** add a per-action deadline on either
 supported Spark line. The [cross-line deadline assessment](design/0006-spark-deadline-feasibility.md)

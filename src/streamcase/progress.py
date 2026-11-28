@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 
 def _non_negative_int(value: object, name: str) -> int:
@@ -117,7 +117,7 @@ class CapturedProgress:
                 )
             if watermark.tzinfo is None or watermark.utcoffset() is None:
                 raise ValueError("watermark must be timezone-aware.")
-            watermark = watermark.astimezone(timezone.utc)
+            watermark = watermark.astimezone(UTC)
 
         if state_operators is None:
             operators = None
