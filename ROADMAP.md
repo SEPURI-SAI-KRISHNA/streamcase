@@ -130,12 +130,12 @@ requires its own design proposal before entering a later release plan.
 
 ## Phase 7: bounded scenario execution
 
-The current source checkout implements the [bounded-capture policy](docs/design/0005-bounded-capture-policy.md):
+Streamcase 0.3.0a1 implements the [bounded-capture policy](docs/design/0005-bounded-capture-policy.md):
 an inclusive 10,000-row output capture default, 8 MiB per-batch and 64 MiB
 per-run serialized-input defaults, and typed limit failures. Spark 3.5 and 4.2
 CI cover cleanup, caller-session isolation, and retained-artifact behavior.
-These guardrails are part of the 0.3.0a1 candidate; they are not in the
-published 0.2.0a1 distribution.
+These guardrails were published in 0.3.0a1; they are not in the 0.2.0a1
+distribution.
 
 Issue #170's [deadline assessment](docs/design/0006-spark-deadline-feasibility.md)
 found no defensible in-process per-action deadline guarantee. Issue #171 records
@@ -147,7 +147,7 @@ caller's session. No release tag or publication is implied by Phase 7 work.
 
 ## Phase 8: expected failure scenarios
 
-The current source checkout implements the
+Streamcase 0.3.0a1 implements the
 [expected streaming-failure contract](docs/design/0007-expected-streaming-failure.md).
 A terminal `ExpectFailure` batch declares which action should make the owned
 Spark query fail, with a `message_contains` or `condition` selector. When the
@@ -161,19 +161,21 @@ message marker.
 
 Spark 3.5 and 4.2 CI run the contract tests and the
 [expected-failure pytest guide](docs/expected-failures.md) from an installed
-wheel. Issues #172-#178 tracked this phase. These APIs are part of the
-0.3.0a1 candidate and are not in the published 0.2.0a1 distribution.
+wheel. Issues #172-#178 tracked this phase. These APIs were published in
+0.3.0a1 and are not in the 0.2.0a1 distribution.
 
-## Bounded and failure-aware alpha: 0.3.0a1 (candidate)
+## Bounded and failure-aware alpha: 0.3.0a1
 
-`0.3.0a1` is a release candidate. It is **not yet tagged or published**; the
-current PyPI release is `0.2.0a1`. The
-`0.3.0a1 - Bounded and failure-aware testing` milestone tracks it. Issue #179
-froze its scope, #180 extended the distribution and Spark smoke gates, and
-#181 prepares the source version and the
-[candidate release notes](docs/releases/0.3.0a1.md) through a reviewed PR.
-The `v0.3.0a1` tag must wait until that PR is merged and issue #182's
-publication gates pass. Issue #183 records publication.
+`0.3.0a1` was published as a prerelease on 2026-11-29. The
+[GitHub release](https://github.com/SEPURI-SAI-KRISHNA/streamcase/releases/tag/v0.3.0a1)
+records the `v0.3.0a1` tag; the wheel and sdist are on
+[PyPI](https://pypi.org/project/streamcase/0.3.0a1/). The
+`0.3.0a1 - Bounded and failure-aware testing` milestone tracks this alpha.
+Issue #179 froze its scope, #180 extended the distribution and Spark smoke
+gates, #181 prepared the version and [release notes](docs/releases/0.3.0a1.md),
+and [#182](https://github.com/SEPURI-SAI-KRISHNA/streamcase/issues/182#issuecomment-7256612452)
+records publication and verification. Issue #183 tracks this documentation
+follow-up; the milestone closes only after its issues are complete.
 
 Scope:
 
@@ -202,5 +204,11 @@ Out of scope for this release:
 - PySpark 4.3, tracked in #199, and any other Spark minor line.
 - Other Python or Java combinations for the Spark runner, and remote clusters.
 - Kafka, Delta Lake, PyFlink, production monitoring, and checkpoint mutation.
+
+The protected PyPI Trusted Publishing job succeeded. Published wheel and
+sdist hashes matched the release workflow manifest, and separate clean PyPI
+installs of each distribution passed the core smoke test. Spark support is
+backed by the release-commit CI matrix, not a separate post-publication PyPI
+Spark install.
 
 This is still an experimental alpha, not a stable API commitment.

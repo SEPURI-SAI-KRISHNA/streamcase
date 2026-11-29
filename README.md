@@ -13,8 +13,8 @@ Structured Streaming tests.
 
 The [0.3.0a1 release notes](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/releases/0.3.0a1.md)
 describe its bounded-capture and expected-failure scope, breaking changes, and
-limitations. Check [PyPI](https://pypi.org/project/streamcase/) to confirm that
-version is available before installing it. The
+limitations. The verified prerelease is available on
+[PyPI](https://pypi.org/project/streamcase/0.3.0a1/). The
 [0.2.0a1 release notes](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/releases/0.2.0a1.md)
 cover the previous alpha.
 
@@ -43,8 +43,7 @@ python -m pip install --pre "streamcase[spark]"
 ```
 
 The `spark` extra installs PySpark 4.2.x. For PySpark 3.5.9 or later 3.5
-patches, use the separate `spark35` extra instead. Once `0.3.0a1` is available
-on PyPI, install it with:
+patches, use the separate `spark35` extra instead. Install it with:
 
 ```shell
 python -m pip install "streamcase[spark35]==0.3.0a1"
@@ -58,10 +57,8 @@ python -m pip install "streamcase[pytest,spark]==0.3.0a1"
 ```
 
 See the [pytest integration guide](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/pytest-integration.md)
-for explicit activation, a runnable example, and session ownership. Before
-`0.3.0a1` is published, use a checkout and install
-`python -m pip install -e ".[pytest,spark]"` instead. The older `0.1.0a2`
-distribution does not include the `pytest` or `spark35` extras.
+for explicit activation, a runnable example, and session ownership. The older
+`0.1.0a2` distribution does not include the `pytest` or `spark35` extras.
 
 These extras keep PySpark out of the core dependency set. See the
 [Spark compatibility policy](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/spark-compatibility.md) for the supported

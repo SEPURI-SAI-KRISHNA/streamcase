@@ -6,13 +6,13 @@ All notable changes will be documented in this file. The format is based on
 
 ## [Unreleased]
 
-## [0.3.0a1] - Pending publication
+## [0.3.0a1] - 2026-11-29
 
-This alpha candidate adds bounded scenario capture and expected-failure
-scenarios, and drops Python 3.10. It has not been tagged or published. See the
-[candidate release notes](docs/releases/0.3.0a1.md) for the tested matrix,
-breaking changes, limitations, and installation guidance. Issue #182 records
-the publication and verification gate.
+This alpha was published on PyPI on 2026-11-29. It adds bounded scenario
+capture and expected-failure scenarios, and drops Python 3.10. See the
+[release notes](docs/releases/0.3.0a1.md) for the tested matrix, breaking
+changes, limitations, and installation guidance. Issue #182 records
+publication and verification.
 
 ### Changed
 

@@ -42,12 +42,11 @@ current batch and restart behavior. The
 [checkpoint restart guide](restart-scenarios.md) has a runnable example and
 states the user-facing guarantees and limits.
 The accepted [bounded capture policy](design/0005-bounded-capture-policy.md)
-defines planned 0.3.0a1 guardrails. The source runner now supports output-row,
-per-batch input-byte, and per-run input-byte limits. None of these parameters
-are available in the published 0.2.0a1 release.
-The proposed [expected-failure contract](design/0007-expected-streaming-failure.md)
-defines a terminal negative-test action and immutable failure observation for
-Phase 8. It is a design proposal, not a feature in the current runner.
+defines the output-row, per-batch input-byte, and per-run input-byte limits
+that the runner applies since 0.3.0a1.
+The accepted [expected-failure contract](design/0007-expected-streaming-failure.md)
+defines the terminal negative-test action and immutable failure observation
+that the runner executes since 0.3.0a1.
 
 ## Boundaries
 
