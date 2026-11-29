@@ -134,8 +134,8 @@ The current source checkout implements the [bounded-capture policy](docs/design/
 an inclusive 10,000-row output capture default, 8 MiB per-batch and 64 MiB
 per-run serialized-input defaults, and typed limit failures. Spark 3.5 and 4.2
 CI cover cleanup, caller-session isolation, and retained-artifact behavior.
-These guardrails are candidates for a future 0.3.0a1 prerelease; they are not
-in the published 0.2.0a1 distribution.
+These guardrails are part of the 0.3.0a1 candidate; they are not in the
+published 0.2.0a1 distribution.
 
 Issue #170's [deadline assessment](docs/design/0006-spark-deadline-feasibility.md)
 found no defensible in-process per-action deadline guarantee. Issue #171 records
@@ -161,18 +161,21 @@ message marker.
 
 Spark 3.5 and 4.2 CI run the contract tests and the
 [expected-failure pytest guide](docs/expected-failures.md) from an installed
-wheel. Issues #172-#178 tracked this phase. These APIs are not in the
-published 0.2.0a1 distribution.
+wheel. Issues #172-#178 tracked this phase. These APIs are part of the
+0.3.0a1 candidate and are not in the published 0.2.0a1 distribution.
 
-## Bounded and failure-aware alpha: 0.3.0a1 (proposed)
+## Bounded and failure-aware alpha: 0.3.0a1 (candidate)
 
-`0.3.0a1` is planned but not released. The
+`0.3.0a1` is a release candidate. It is **not yet tagged or published**; the
+current PyPI release is `0.2.0a1`. The
 `0.3.0a1 - Bounded and failure-aware testing` milestone tracks it. Issue #179
-freezes its scope, #180 extends the distribution and Spark smoke gates, #181
-prepares the version and notes, #182 publishes through Trusted Publishing,
-and #183 records publication.
+froze its scope, #180 extended the distribution and Spark smoke gates, and
+#181 prepares the source version and the
+[candidate release notes](docs/releases/0.3.0a1.md) through a reviewed PR.
+The `v0.3.0a1` tag must wait until that PR is merged and issue #182's
+publication gates pass. Issue #183 records publication.
 
-Planned scope:
+Scope:
 
 - Phase 7 bounded capture: an inclusive 10,000-row output default, 8 MiB per
   batch and 64 MiB per run of encoded input, typed `ScenarioLimitError`
