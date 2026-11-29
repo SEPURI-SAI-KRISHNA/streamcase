@@ -11,9 +11,12 @@ Structured Streaming tests.
 > checkout can be newer than a published package. Check the release notes for
 > the exact capabilities and tested combinations of the version you install.
 
-The [0.2.0a1 release notes](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/releases/0.2.0a1.md)
-describe its expanded alpha scope and limitations. The verified prerelease is
-available on [PyPI](https://pypi.org/project/streamcase/0.2.0a1/).
+The [0.3.0a1 release notes](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/releases/0.3.0a1.md)
+describe its bounded-capture and expected-failure scope, breaking changes, and
+limitations. Check [PyPI](https://pypi.org/project/streamcase/) to confirm that
+version is available before installing it. The
+[0.2.0a1 release notes](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/releases/0.2.0a1.md)
+cover the previous alpha.
 
 ## Problem
 
@@ -24,7 +27,8 @@ tests while executing against Spark's public Structured Streaming interfaces.
 
 ## Installation
 
-Install the lightweight backend-independent package from PyPI. The `--pre`
+Streamcase 0.3.0a1 requires Python 3.11 or newer. The earlier 0.2.0a1 release
+remains available for Python 3.10. Install the lightweight backend-independent package from PyPI. The `--pre`
 option allows alpha releases; pin a version when reproducibility matters:
 
 ```shell
@@ -38,46 +42,49 @@ compatible Java JDK separately:
 python -m pip install --pre "streamcase[spark]"
 ```
 
-The `0.2.0a1` release adds a separate `spark35` extra for PySpark 3.5.9 or
-later 3.5 patches. Install it with:
+The `spark` extra installs PySpark 4.2.x. For PySpark 3.5.9 or later 3.5
+patches, use the separate `spark35` extra instead. Once `0.3.0a1` is available
+on PyPI, install it with:
 
 ```shell
-python -m pip install "streamcase[spark35]==0.2.0a1"
+python -m pip install "streamcase[spark35]==0.3.0a1"
 ```
 
 For the opt-in pytest fixture, combine its `pytest` extra with exactly one
-Spark extra. For the Spark 4.2 line of `0.2.0a1`:
+Spark extra. For the Spark 4.2 line of `0.3.0a1`:
 
 ```shell
-python -m pip install "streamcase[pytest,spark]==0.2.0a1"
+python -m pip install "streamcase[pytest,spark]==0.3.0a1"
 ```
 
 See the [pytest integration guide](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/pytest-integration.md)
-for explicit activation, a runnable example, and session ownership. The older
-`0.1.0a2` distribution does not include the `pytest` or `spark35` extras.
+for explicit activation, a runnable example, and session ownership. Before
+`0.3.0a1` is published, use a checkout and install
+`python -m pip install -e ".[pytest,spark]"` instead. The older `0.1.0a2`
+distribution does not include the `pytest` or `spark35` extras.
 
 These extras keep PySpark out of the core dependency set. See the
 [Spark compatibility policy](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/spark-compatibility.md) for the supported
 Python, Java, and Spark combination. Contributors working from a checkout can
 use the [editable-install instructions](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/CONTRIBUTING.md#development-setup).
 
-## Capabilities in 0.2.0a1
+## Capabilities in 0.3.0a1
 
 Streamcase can describe immutable logical input batches and checkpoint-preserving
 restart boundaries, represent captured output, and assert row equality, batch
 counts, unique keys, and captured progress metrics without importing PySpark.
 The public Spark runner executes batches and restarts against a caller-owned
-session. It also offers an opt-in pytest runner fixture. See the
+session. It also offers an opt-in pytest runner fixture. Spark runs stop
+with `ScenarioLimitError` when captured output or encoded input goes over a
+default limit, and a scenario can declare that a batch should make the query
+fail and check the result with `assert_failure`. See the
 [scenario model guide](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/scenario-model.md) and
 [results and assertions guide](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/results-and-assertions.md), plus the
 [progress and state assertions guide](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/progress-and-state-assertions.md),
 [two-batch Spark quick start and runner contract](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/spark-runner.md) and
 [checkpoint restart example](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/restart-scenarios.md),
-and [pytest integration guide](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/pytest-integration.md).
-The current source checkout also has an
-[expected-failure pytest guide](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/expected-failures.md)
-for an API planned for a future prerelease; that API is not in the published
-0.2.0a1 package.
+[pytest integration guide](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/pytest-integration.md),
+and [expected-failure pytest guide](https://github.com/SEPURI-SAI-KRISHNA/streamcase/blob/main/docs/expected-failures.md).
 
 ## Repository status
 

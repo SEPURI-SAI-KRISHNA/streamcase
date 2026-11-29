@@ -6,11 +6,19 @@ All notable changes will be documented in this file. The format is based on
 
 ## [Unreleased]
 
+## [0.3.0a1] - Pending publication
+
+This alpha candidate adds bounded scenario capture and expected-failure
+scenarios, and drops Python 3.10. It has not been tagged or published. See the
+[candidate release notes](docs/releases/0.3.0a1.md) for the tested matrix,
+breaking changes, limitations, and installation guidance. Issue #182 records
+the publication and verification gate.
+
 ### Changed
 
-- **Breaking:** the source checkout requires Python 3.11 or newer. Python 3.10
-  reached end of life on 2026-10-01. The core suite now runs on Python 3.11
-  through 3.15. The published 0.2.0a1 package still supports Python 3.10.
+- **Breaking:** Streamcase now requires Python 3.11 or newer. Python 3.10
+  reached end of life on 2026-10-01. The core suite runs on Python 3.11
+  through 3.15.
 - **Breaking:** the Spark runner and pytest fixture now apply default capture
   limits: 10,000 captured output rows per run, 8 MiB of encoded input per
   batch, and 64 MiB per run. A run that passed on 0.2.0a1 can now fail with
@@ -20,24 +28,34 @@ All notable changes will be documented in this file. The format is based on
 
 ### Added
 
-- Source-checkout guardrails for a future prerelease: default 10,000 captured
-  output rows, 8 MiB of encoded input per batch, and 64 MiB of encoded input
-  per run, with typed `ScenarioLimitError` diagnostics. These are not in the
-  published 0.2.0a1 package.
-- Source-checkout expected-failure scenarios: a terminal `ExpectFailure` batch
-  returns immutable partial captures and a bounded failure observation only
-  when the owned Spark query terminates at that action and its selectors match.
-  Missing, mismatched, capture, limit, and cleanup failures remain errors.
-  This is not in the published 0.2.0a1 package.
-- Backend-independent `assert_failure` checks the observed action, stable
-  query-termination kind, and optional top-level condition or bounded message
-  marker. Spark exception prose is not treated as a stable contract.
+- Capture limits for the Spark runner and pytest fixture: output rows per run,
+  encoded input bytes per batch, and encoded input bytes per run. A limit
+  failure raises `ScenarioLimitError` with the action index, the resource, the
+  limit, and a lower bound on the observed amount.
+- Expected-failure scenarios: a terminal `ExpectFailure` batch, built with
+  `expect_failure(...)`, declares which action should make the owned Spark
+  query fail. When it fails there and its `message_contains` or `condition`
+  selector matches, the runner returns the completed partial captures and a
+  `FailureObservation` with text bounded to 1,024 characters. A failure that
+  does not happen raises `ExpectedFailureNotObservedError`. Mismatched,
+  capture, limit, and cleanup failures remain errors.
+- `assert_failure` checks the observed action, the query-termination kind, and
+  an optional top-level condition or message marker. Spark exception prose is
+  not treated as a stable contract.
+
+### Tests
+
+- Spark 3.5 and 4.2 CI prove the limit and expected-failure contracts,
+  including cleanup, retained artifacts, and caller-session isolation.
+- Clean wheel and sdist smoke checks cover the new APIs on both Spark lines
+  and through the pytest fixture. Python 3.11 through 3.15 jobs smoke-test the
+  same built files and run the core suite against the installed wheel. The
+  release workflow smoke-tests both files before upload.
 
 ### Documentation
 
 - Add a copyable, CI-executed expected-failure pytest example for both
-  supported Spark lines, with source-versus-published guidance and bounded
-  partial-result and cleanup limitations.
+  supported Spark lines, with bounded partial-result and cleanup limitations.
 - Record the Spark 3.5/4.2 deadline feasibility no-go. No runner or pytest
   `timeout`/`deadline` argument is offered: a timed wait cannot guarantee
   query cancellation or cleanup. See [ADR 0006](docs/design/0006-spark-deadline-feasibility.md).
