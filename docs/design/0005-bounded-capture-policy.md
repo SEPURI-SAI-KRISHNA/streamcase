@@ -1,6 +1,6 @@
 # ADR 0005: Bounded scenario input and output capture
 
-- Status: Accepted for implementation in 0.3.0a1; not available in 0.2.0a1
+- Status: Accepted; implemented and published in 0.3.0a1; not available in 0.2.0a1
 - Decision scope: Phase 7
 - Related issue: #166
 
